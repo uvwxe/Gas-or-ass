@@ -1,0 +1,106 @@
+/* ===================================================================
+   Atmospheric layers
+   - orb-field: 3 huge thermal-gradient orbs that drift slowly
+   - grain: subtle film grain overlay
+   These sit behind everything and respond to the active verdict.
+   =================================================================== */
+
+#orb-field {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, #FFFFFF 0%, var(--bg) 60%, var(--bg) 100%);
+  transition: background var(--dur-5) var(--ease-out);
+}
+
+#orb-field::before,
+#orb-field::after {
+  content: "";
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.45;
+  will-change: transform;
+  mix-blend-mode: multiply;
+  transition: background var(--dur-5) var(--ease-out),
+              opacity var(--dur-5) var(--ease-out);
+}
+
+#orb-field::before {
+  top: -30vmax;
+  left: -20vmax;
+  background: radial-gradient(circle at 30% 30%, #FFD8B5 0%, #FFB07A 30%, transparent 70%);
+  animation: orb-drift-a 28s ease-in-out infinite;
+}
+
+#orb-field::after {
+  bottom: -30vmax;
+  right: -20vmax;
+  background: radial-gradient(circle at 70% 70%, #B5E8DA 0%, #6FD4BC 35%, transparent 70%);
+  animation: orb-drift-b 32s ease-in-out infinite;
+}
+
+@keyframes orb-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0)    scale(1);   }
+  50%      { transform: translate3d(8vmax, 6vmax, 0) scale(1.1); }
+}
+
+@keyframes orb-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0)     scale(1);   }
+  50%      { transform: translate3d(-6vmax, -4vmax, 0) scale(1.08); }
+}
+
+/* Verdict-driven atmosphere */
+#orb-field[data-zone="gas"]::before {
+  background: radial-gradient(circle at 30% 30%, #B5F0DE 0%, #6FD4BC 35%, transparent 70%);
+  opacity: 0.55;
+}
+#orb-field[data-zone="gas"]::after {
+  background: radial-gradient(circle at 70% 70%, #D6F5EC 0%, #6FD4BC 30%, transparent 70%);
+  opacity: 0.5;
+}
+
+#orb-field[data-zone="caution"]::before {
+  background: radial-gradient(circle at 30% 30%, #FFE0B0 0%, #FFB060 35%, transparent 70%);
+  opacity: 0.55;
+}
+#orb-field[data-zone="caution"]::after {
+  background: radial-gradient(circle at 70% 70%, #FFEAC9 0%, #FF9500 30%, transparent 70%);
+  opacity: 0.45;
+}
+
+#orb-field[data-zone="ass"]::before {
+  background: radial-gradient(circle at 30% 30%, #FFB5B0 0%, #FF6B60 35%, transparent 70%);
+  opacity: 0.6;
+}
+#orb-field[data-zone="ass"]::after {
+  background: radial-gradient(circle at 70% 70%, #FF8580 0%, #FF3B30 30%, transparent 70%);
+  opacity: 0.5;
+}
+
+/* Film grain */
+#grain {
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 200px 200px;
+  animation: grain-shift 0.8s steps(6) infinite;
+}
+
+@keyframes grain-shift {
+  0%   { transform: translate(0, 0);     }
+  20%  { transform: translate(-2%, 1%);  }
+  40%  { transform: translate(1%, -2%);  }
+  60%  { transform: translate(-1%, 2%);  }
+  80%  { transform: translate(2%, -1%);  }
+  100% { transform: translate(0, 0);     }
+}

@@ -1,0 +1,354 @@
+/* ===================================================================
+   Hero — the first thing anyone sees
+   Massive editorial title, composer, trust strip
+   =================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 120px var(--gutter) 80px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-1);
+  letter-spacing: -0.01em;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.18);
+  animation: dot-throb 2s var(--ease-in-out) infinite;
+}
+
+@keyframes dot-throb {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.18); }
+  50%      { box-shadow: 0 0 0 6px rgba(0, 200, 150, 0.08); }
+}
+
+/* ===================================================================
+   Title — 3 lines, each staggered. Middle line is the italic punch.
+   =================================================================== */
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "opsz" 96, "wght" 500;
+  font-size: clamp(48px, 9vw, 128px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: var(--ink-1);
+  margin: 0 0 28px;
+  max-width: 14ch;
+}
+
+.hero-line {
+  display: block;
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  filter: blur(8px);
+  transition: opacity var(--dur-5) var(--ease-out),
+              transform var(--dur-5) var(--ease-out),
+              filter var(--dur-5) var(--ease-out);
+  transition-delay: calc(120ms + var(--i, 0) * 110ms);
+}
+
+.hero.is-in .hero-line {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+.hero-line--italic em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: "opsz" 144, "wght" 500;
+  color: var(--ink-1);
+}
+
+.hero-line--italic em:nth-child(1) {
+  color: var(--teal-deep);
+}
+.hero-line--italic em:nth-child(2) {
+  color: var(--coral-deep);
+}
+
+.hero-line--small {
+  font-size: 0.42em;
+  font-weight: 400;
+  color: var(--ink-3);
+  letter-spacing: -0.02em;
+  margin-top: 6px;
+}
+
+.hero-sub {
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 56ch;
+  margin: 0 auto 44px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+/* ===================================================================
+   Composer — the input + submit. Glassy shell, glowing focus.
+   =================================================================== */
+.composer {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto 56px;
+}
+
+.composer-shell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 6px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-5);
+  box-shadow: var(--shadow-2);
+  transition: box-shadow var(--dur-2) var(--ease-out),
+              border-color var(--dur-2) var(--ease-out),
+              transform var(--dur-2) var(--ease-spring);
+}
+
+.composer-shell:hover {
+  box-shadow: var(--shadow-3);
+}
+
+.composer-shell:focus-within {
+  border-color: transparent;
+  box-shadow: var(--shadow-3), var(--shadow-glow-teal);
+}
+
+.composer-shell[data-state="invalid"]:focus-within {
+  box-shadow: var(--shadow-3), var(--shadow-glow-coral);
+}
+
+.composer-shell[data-state="solana"]:focus-within {
+  box-shadow: var(--shadow-3),
+              0 0 0 4px rgba(168, 85, 247, 0.16);
+}
+
+.composer-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.composer-prefix {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--ink-3);
+  user-select: none;
+  flex-shrink: 0;
+  transition: color var(--dur-2) var(--ease-out),
+              transform var(--dur-2) var(--ease-spring);
+}
+
+.composer-shell:focus-within .composer-prefix {
+  color: var(--ink-1);
+  transform: translateX(2px);
+}
+
+.composer-input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-1);
+  padding: 16px 0;
+}
+
+.composer-input::placeholder {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.composer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity var(--dur-2) var(--ease-out),
+              transform var(--dur-2) var(--ease-spring),
+              background var(--dur-2) var(--ease-out),
+              color var(--dur-2) var(--ease-out);
+}
+
+.composer-badge.is-in {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.composer-badge[data-chain="ethereum"] {
+  background: rgba(98, 126, 234, 0.12);
+  color: #4F60C2;
+}
+.composer-badge[data-chain="solana"] {
+  background: rgba(168, 85, 247, 0.12);
+  color: #7C3AED;
+}
+
+.composer-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.composer-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: var(--r-4);
+  background: var(--ink-1);
+  color: var(--ink-on-dark);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+  transition: background var(--dur-1) var(--ease-out),
+              transform var(--dur-2) var(--ease-spring),
+              opacity var(--dur-2) var(--ease-out);
+}
+
+.composer-submit:not(:disabled):hover {
+  background: #000;
+  transform: translateY(-1px);
+}
+
+.composer-submit:not(:disabled):hover .composer-submit__arrow {
+  transform: translateX(3px);
+}
+
+.composer-submit:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.composer-submit:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.composer-submit__arrow {
+  display: inline-block;
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+
+.composer-submit[data-loading="true"] .composer-submit__label::after {
+  content: "…";
+  display: inline-block;
+  animation: ellipsis 1.2s steps(4, end) infinite;
+  overflow: hidden;
+  vertical-align: bottom;
+  width: 0;
+}
+
+@keyframes ellipsis {
+  0%   { width: 0;   }
+  25%  { width: 0.3em; }
+  50%  { width: 0.6em; }
+  75%  { width: 0.9em; }
+  100% { width: 1.2em; }
+}
+
+.composer-meta {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ink-3);
+  min-height: 18px;
+  letter-spacing: -0.005em;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.composer-meta[data-tone="error"] { color: var(--coral); }
+.composer-meta[data-tone="hint"]  { color: var(--ink-2); }
+
+/* ===================================================================
+   Trust strip — micro stats below the composer
+   =================================================================== */
+.trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-1);
+}
+
+.trust-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.trust-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "opsz" 48, "wght" 600;
+  font-size: 18px;
+  color: var(--ink-1);
+  letter-spacing: -0.02em;
+}
+
+.trust-label {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.trust-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--line-2);
+}
+
+@media (max-width: 480px) {
+  .composer-shell { flex-direction: column; padding: 12px; gap: 10px; align-items: stretch; }
+  .composer-input-wrap { padding: 0 8px; }
+  .composer-submit { width: 100%; justify-content: center; }
+  .trust { display: none; }
+}
