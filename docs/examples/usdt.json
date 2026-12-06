@@ -1,0 +1,350 @@
+{
+  "api_version": 2,
+  "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "chain": "ethereum",
+  "verdict": "gas",
+  "score": 13,
+  "confidence": 1.0,
+  "summary": "Looks fine (13/100): no major red flags found.",
+  "flags": [
+    {
+      "severity": "info",
+      "check": "contract",
+      "message": "Owner can mint new tokens (supply can be diluted)."
+    },
+    {
+      "severity": "info",
+      "check": "contract",
+      "message": "Contract can blacklist addresses from trading."
+    },
+    {
+      "severity": "info",
+      "check": "contract",
+      "message": "Owner can modify balances (e.g. seize blacklisted funds); token is listed on Binance, Coinbase, on the GoPlus trusted list."
+    },
+    {
+      "severity": "info",
+      "check": "trading",
+      "message": "Recognised token (listed on Binance, Coinbase, on the GoPlus trusted list): capability risks are discounted."
+    },
+    {
+      "severity": "info",
+      "check": "liquidity",
+      "message": "Recognised token (listed on Binance, Coinbase, on the GoPlus trusted list): on-chain liquidity is only part of its trading volume, risk discounted."
+    },
+    {
+      "severity": "info",
+      "check": "contract",
+      "message": "Recognised token (listed on Binance, Coinbase, on the GoPlus trusted list): capability risks are discounted."
+    },
+    {
+      "severity": "info",
+      "check": "holders",
+      "message": "Recognised token (listed on Binance, Coinbase, on the GoPlus trusted list): concentration risk discounted (large wallets are likely exchanges/treasuries)."
+    }
+  ],
+  "market": {
+    "name": "Tether USD",
+    "symbol": "USDT",
+    "price_usd": 1.00069,
+    "liquidity_usd": 81638720.11,
+    "fdv_usd": 3659919357.0,
+    "volume_24h_usd": 219676759.93,
+    "price_change_24h_pct": -0.05,
+    "pair_count": 30,
+    "pair_created_at": "2021-05-27T16:07:39Z",
+    "dex": "uniswap",
+    "pair_url": "https://dexscreener.com/ethereum/0x3b1b1f2e775a6db1664f8e7d59ad568605ea2406312c11aef03146c0cf89d5b9"
+  },
+  "checks": {
+    "trading": {
+      "label": "Trading",
+      "status": "ok",
+      "risk": 18,
+      "weight": 0.25,
+      "summary": "Buy tax 0.0%, sell tax 0.0%, with owner-controlled trading restrictions.",
+      "evidence": [
+        {
+          "label": "honeypot.is simulation",
+          "value": "buy and sell succeeded"
+        },
+        {
+          "label": "GoPlus honeypot flag",
+          "value": "no"
+        },
+        {
+          "label": "Buy tax",
+          "value": "0.0%"
+        },
+        {
+          "label": "Sell tax",
+          "value": "0.0%"
+        },
+        {
+          "label": "Buying is disabled",
+          "value": "no"
+        },
+        {
+          "label": "Owner can set a custom tax per wallet",
+          "value": "no"
+        },
+        {
+          "label": "Owner can pause all transfers",
+          "value": "yes"
+        },
+        {
+          "label": "Owner can change buy/sell taxes",
+          "value": "yes"
+        },
+        {
+          "label": "Trading cooldown between trades",
+          "value": "no"
+        },
+        {
+          "label": "Owner can change max transaction/holding limits",
+          "value": "no"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/1/0xdac17f958d2ee523a2206206994597c13d831ec7"
+        },
+        {
+          "name": "honeypot.is",
+          "url": "https://honeypot.is/ethereum?address=0xdac17f958d2ee523a2206206994597c13d831ec7"
+        }
+      ]
+    },
+    "liquidity": {
+      "label": "Liquidity",
+      "status": "ok",
+      "risk": 2,
+      "weight": 0.25,
+      "summary": "$81.64M of liquidity, lock status unknown.",
+      "evidence": [
+        {
+          "label": "Total liquidity",
+          "value": "$81.64M"
+        },
+        {
+          "label": "Pairs on ethereum",
+          "value": "30"
+        },
+        {
+          "label": "Pool uniswap",
+          "value": "$50.02M"
+        },
+        {
+          "label": "Pool uniswap",
+          "value": "$10.30M"
+        },
+        {
+          "label": "Pool curve",
+          "value": "$5.15M"
+        },
+        {
+          "label": "LP locked or burned",
+          "value": "unknown"
+        },
+        {
+          "label": "Pair age",
+          "value": "2019 days"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DexScreener",
+          "url": "https://dexscreener.com/ethereum/0xdac17f958d2ee523a2206206994597c13d831ec7"
+        },
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/1/0xdac17f958d2ee523a2206206994597c13d831ec7"
+        },
+        {
+          "name": "honeypot.is",
+          "url": "https://honeypot.is/ethereum?address=0xdac17f958d2ee523a2206206994597c13d831ec7"
+        }
+      ]
+    },
+    "contract": {
+      "label": "Contract",
+      "status": "ok",
+      "risk": 30,
+      "weight": 0.2,
+      "summary": "Owner still active; see flags for the privileged functions found.",
+      "evidence": [
+        {
+          "label": "Owner",
+          "value": "0xc6cd\u2026a828"
+        },
+        {
+          "label": "Source code verified",
+          "value": "yes"
+        },
+        {
+          "label": "Upgradeable proxy",
+          "value": "no"
+        },
+        {
+          "label": "Mintable",
+          "value": "yes"
+        },
+        {
+          "label": "Has blacklist function",
+          "value": "yes"
+        },
+        {
+          "label": "Hidden owner",
+          "value": "no"
+        },
+        {
+          "label": "Can self-destruct",
+          "value": "no"
+        },
+        {
+          "label": "Makes external calls",
+          "value": "yes"
+        },
+        {
+          "label": "Can take back ownership",
+          "value": "no"
+        },
+        {
+          "label": "Owner can change balances",
+          "value": "yes"
+        },
+        {
+          "label": "Etherscan verification",
+          "value": "unavailable (no ETHERSCAN_API_KEY)"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/1/0xdac17f958d2ee523a2206206994597c13d831ec7"
+        },
+        {
+          "name": "honeypot.is",
+          "url": "https://honeypot.is/ethereum?address=0xdac17f958d2ee523a2206206994597c13d831ec7"
+        },
+        {
+          "name": "Etherscan",
+          "url": "https://etherscan.io/token/0xdac17f958d2ee523a2206206994597c13d831ec7"
+        }
+      ]
+    },
+    "holders": {
+      "label": "Holders",
+      "status": "ok",
+      "risk": 14,
+      "weight": 0.15,
+      "summary": "Top holder owns 18.9% and the top 10 own 50.5% of supply across 15,483,479 holders.",
+      "evidence": [
+        {
+          "label": "Top holder (excl. LP/burn/locked)",
+          "value": "18.9% (0xf977\u2026acec)"
+        },
+        {
+          "label": "Top 10 holders (excl. LP/burn/locked)",
+          "value": "50.5%"
+        },
+        {
+          "label": "Holder count",
+          "value": "15,483,479"
+        },
+        {
+          "label": "#1 wallet",
+          "value": "18.89%  0xf977814e90da44bfa03b6295a0616a897441acec"
+        },
+        {
+          "label": "#2 wallet",
+          "value": "11.44%  0x47ac0fb4f2d84898e4d9e7b4dab3c24507a6d503"
+        },
+        {
+          "label": "#3 wallet",
+          "value": "4.98%  0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/1/0xdac17f958d2ee523a2206206994597c13d831ec7"
+        }
+      ]
+    },
+    "deployer": {
+      "label": "Deployer",
+      "status": "ok",
+      "risk": 0,
+      "weight": 0.1,
+      "summary": "Creator holds 0.00% of supply.",
+      "evidence": [
+        {
+          "label": "Creator",
+          "value": "0x36928500bc1dcd7af6a2b4008875cc336b927d57"
+        },
+        {
+          "label": "Creator holds",
+          "value": "0.00%"
+        },
+        {
+          "label": "Owner holds",
+          "value": "0.00%"
+        },
+        {
+          "label": "Honeypots by same creator",
+          "value": "0"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/1/0xdac17f958d2ee523a2206206994597c13d831ec7"
+        }
+      ]
+    },
+    "socials": {
+      "label": "Socials",
+      "status": "ok",
+      "risk": 0,
+      "weight": 0.05,
+      "summary": "Website and 5 social link(s) listed.",
+      "evidence": [
+        {
+          "label": "Website",
+          "value": "https://pearlbridge.xyz/"
+        },
+        {
+          "label": "Twitter",
+          "value": "https://x.com/pearlbridgexyz"
+        },
+        {
+          "label": "Telegram",
+          "value": "https://t.me/zama_on_telegram"
+        },
+        {
+          "label": "Other socials",
+          "value": "discord, farcaster, instagram"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DexScreener",
+          "url": "https://dexscreener.com/ethereum/0xdac17f958d2ee523a2206206994597c13d831ec7"
+        }
+      ]
+    }
+  },
+  "links": {
+    "explorer": "https://etherscan.io/token/0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "dexscreener": "https://dexscreener.com/ethereum/0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "rugcheck": null
+  },
+  "meta": {
+    "checked_at": "2026-12-06T19:54:05Z",
+    "cached": false,
+    "cache_age_seconds": 0,
+    "duration_ms": 529
+  }
+}

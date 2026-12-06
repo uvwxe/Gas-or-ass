@@ -1,0 +1,303 @@
+{
+  "api_version": 2,
+  "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "chain": "solana",
+  "verdict": "gas",
+  "score": 7,
+  "confidence": 1.0,
+  "summary": "Looks fine (7/100): no major red flags found.",
+  "flags": [
+    {
+      "severity": "info",
+      "check": "trading",
+      "message": "Recognised token (Jupiter verified)."
+    },
+    {
+      "severity": "info",
+      "check": "liquidity",
+      "message": "Recognised token (Jupiter verified): on-chain liquidity is only part of its trading volume, risk discounted."
+    },
+    {
+      "severity": "info",
+      "check": "contract",
+      "message": "Recognised token (Jupiter verified)."
+    },
+    {
+      "severity": "info",
+      "check": "holders",
+      "message": "Recognised token (Jupiter verified): concentration risk discounted (large wallets are likely exchanges/treasuries)."
+    }
+  ],
+  "market": {
+    "name": "Bonk",
+    "symbol": "Bonk",
+    "price_usd": 1.874e-06,
+    "liquidity_usd": 658417.28,
+    "fdv_usd": 166545459.0,
+    "volume_24h_usd": 461988.8,
+    "price_change_24h_pct": 10.44,
+    "pair_count": 30,
+    "pair_created_at": "2022-12-20T21:03:51Z",
+    "dex": "orca",
+    "pair_url": "https://dexscreener.com/solana/5zpyutju9ee6jfymdgok7f6s5kczqtc9fomp3uekuya9"
+  },
+  "checks": {
+    "trading": {
+      "label": "Trading",
+      "status": "ok",
+      "risk": 0,
+      "weight": 0.25,
+      "summary": "Transfer fee 0.0%; no transfer restrictions found.",
+      "evidence": [
+        {
+          "label": "Transfer fee",
+          "value": "0.0%"
+        },
+        {
+          "label": "Transfer hook",
+          "value": "none"
+        },
+        {
+          "label": "Non-transferable",
+          "value": "no"
+        },
+        {
+          "label": "RugCheck rugged flag",
+          "value": "no"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        },
+        {
+          "name": "RugCheck",
+          "url": "https://rugcheck.xyz/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        }
+      ]
+    },
+    "liquidity": {
+      "label": "Liquidity",
+      "status": "ok",
+      "risk": 14,
+      "weight": 0.25,
+      "summary": "$658.4K of liquidity, 23% locked or burned.",
+      "evidence": [
+        {
+          "label": "Total liquidity",
+          "value": "$658.4K"
+        },
+        {
+          "label": "Pairs on solana",
+          "value": "30"
+        },
+        {
+          "label": "Pool orca",
+          "value": "$185.0K"
+        },
+        {
+          "label": "Pool meteora",
+          "value": "$182.4K"
+        },
+        {
+          "label": "Pool orca",
+          "value": "$80.9K"
+        },
+        {
+          "label": "LP locked or burned",
+          "value": "23.1%"
+        },
+        {
+          "label": "Pair age",
+          "value": "1447 days"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DexScreener",
+          "url": "https://dexscreener.com/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        },
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        },
+        {
+          "name": "RugCheck",
+          "url": "https://rugcheck.xyz/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        }
+      ]
+    },
+    "contract": {
+      "label": "Contract",
+      "status": "ok",
+      "risk": 5,
+      "weight": 0.2,
+      "summary": "Mint and freeze authorities are revoked.",
+      "evidence": [
+        {
+          "label": "Mint authority",
+          "value": "revoked"
+        },
+        {
+          "label": "Freeze authority",
+          "value": "revoked"
+        },
+        {
+          "label": "Balance can be changed by authority",
+          "value": "no"
+        },
+        {
+          "label": "Token account closable by authority",
+          "value": "no"
+        },
+        {
+          "label": "Transfer fee upgradable",
+          "value": "no"
+        },
+        {
+          "label": "Default account state upgradable",
+          "value": "no"
+        },
+        {
+          "label": "Metadata mutable",
+          "value": "yes"
+        },
+        {
+          "label": "RugCheck warning",
+          "value": "Mutable metadata"
+        },
+        {
+          "label": "Token program",
+          "value": "SPL Token"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        },
+        {
+          "name": "RugCheck",
+          "url": "https://rugcheck.xyz/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        },
+        {
+          "name": "Solscan",
+          "url": "https://solscan.io/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        }
+      ]
+    },
+    "holders": {
+      "label": "Holders",
+      "status": "ok",
+      "risk": 14,
+      "weight": 0.15,
+      "summary": "Top holder owns 10.4% and the top 10 own 40.8% of supply across 2,127,741 holders.",
+      "evidence": [
+        {
+          "label": "Top holder (excl. LP/burn/locked)",
+          "value": "10.4% (51yZyD\u2026QU5j)"
+        },
+        {
+          "label": "Top 10 holders (excl. LP/burn/locked)",
+          "value": "40.8%"
+        },
+        {
+          "label": "Holder count",
+          "value": "2,127,741"
+        },
+        {
+          "label": "#1 wallet",
+          "value": "10.40%  51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j"
+        },
+        {
+          "label": "#2 wallet",
+          "value": "9.49%  9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM"
+        },
+        {
+          "label": "#3 wallet",
+          "value": "6.04%  5LnceirzvTMr1Knv2gnw71iM96q35PEGeRZ7iRiXYzA7"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        },
+        {
+          "name": "RugCheck",
+          "url": "https://rugcheck.xyz/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        }
+      ]
+    },
+    "deployer": {
+      "label": "Deployer",
+      "status": "ok",
+      "risk": 0,
+      "weight": 0.1,
+      "summary": "Creator holds 0.00% of supply.",
+      "evidence": [
+        {
+          "label": "Creator",
+          "value": "9AhKqLR67hwapvG8SA2JFXaCshXc9nALJjpKaHZrsbkw"
+        },
+        {
+          "label": "Creator holds",
+          "value": "0.00%"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        },
+        {
+          "name": "RugCheck",
+          "url": "https://rugcheck.xyz/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        }
+      ]
+    },
+    "socials": {
+      "label": "Socials",
+      "status": "ok",
+      "risk": 0,
+      "weight": 0.05,
+      "summary": "Website and 3 social link(s) listed.",
+      "evidence": [
+        {
+          "label": "Website",
+          "value": "https://www.bonkcoin.com"
+        },
+        {
+          "label": "Twitter",
+          "value": "https://twitter.com/bonk_inu"
+        },
+        {
+          "label": "Telegram",
+          "value": "https://t.me/Official_Bonk_Inu"
+        },
+        {
+          "label": "Other socials",
+          "value": "discord"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DexScreener",
+          "url": "https://dexscreener.com/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        }
+      ]
+    }
+  },
+  "links": {
+    "explorer": "https://solscan.io/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "dexscreener": "https://dexscreener.com/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "rugcheck": "https://rugcheck.xyz/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+  },
+  "meta": {
+    "checked_at": "2026-12-06T19:54:06Z",
+    "cached": false,
+    "cache_age_seconds": 0,
+    "duration_ms": 1089
+  }
+}

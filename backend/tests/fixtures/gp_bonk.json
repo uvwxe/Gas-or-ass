@@ -1,0 +1,206 @@
+{
+ "code": 1,
+ "message": "ok",
+ "result": {
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": {
+   "balance_mutable_authority": {
+    "authority": [],
+    "status": "0"
+   },
+   "closable": {
+    "authority": [],
+    "status": "0"
+   },
+   "creators": [],
+   "default_account_state": "1",
+   "default_account_state_upgradable": {
+    "authority": [],
+    "status": "0"
+   },
+   "dex": [
+    {
+     "burn_percent": null,
+     "day": {
+      "price_max": "-1",
+      "price_min": "-1",
+      "volume": "226047.477242597000"
+     },
+     "dex_name": "orca",
+     "fee_rate": "0.0005",
+     "id": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+     "lp_amount": null,
+     "month": {
+      "price_max": "-1",
+      "price_min": "-1",
+      "volume": "8594986.76454177"
+     },
+     "open_time": "0",
+     "price": "32773428.046923335967",
+     "tvl": "186002.46",
+     "type": "Concentrated",
+     "week": {
+      "price_max": "-1",
+      "price_min": "-1",
+      "volume": "4189454.67838852"
+     }
+    },
+    {
+     "burn_percent": null,
+     "day": {
+      "price_max": "-1",
+      "price_min": "-1",
+      "volume": "853.452799053253"
+     },
+     "dex_name": "orca",
+     "fee_rate": "0.01",
+     "id": "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+     "lp_amount": null,
+     "month": {
+      "price_max": "-1",
+      "price_min": "-1",
+      "volume": "17102.721764590800"
+     },
+     "open_time": "0",
+     "price": "32687299.119166185534",
+     "tvl": "81411.39",
+     "type": "Concentrated",
+     "week": {
+      "price_max": "-1",
+      "price_min": "-1",
+      "volume": "5560.720309608280"
+     }
+    }
+   ],
+   "freezable": {
+    "authority": [],
+    "status": "0"
+   },
+   "holder_count": "1015189",
+   "holders": [
+    {
+     "account": "51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j",
+     "balance": "9147095173273.73143",
+     "is_locked": 0,
+     "locked_detail": [],
+     "percent": "0.1040",
+     "tag": "",
+     "token_account": "2vPvEovB1gw8bAUqasThEv6YMAdJ77AU3RxiUNqknEiw"
+    },
+    {
+     "account": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+     "balance": "8346946754592.07006",
+     "is_locked": 0,
+     "locked_detail": [],
+     "percent": "0.0949",
+     "tag": "",
+     "token_account": "5hpfC9VBxVcoW9opCnM2PqR6YWRLBzrBpabJTZnwwNiw"
+    },
+    {
+     "account": "5LnceirzvTMr1Knv2gnw71iM96q35PEGeRZ7iRiXYzA7",
+     "balance": "5310783022158.61445",
+     "is_locked": 0,
+     "locked_detail": [],
+     "percent": "0.0604",
+     "tag": "",
+     "token_account": "3Rfm6uh8YCseDSCBwtAtUudCHDM99g6WPPcr8LXhxDnS"
+    },
+    {
+     "account": "3B7XAQrLoEMDEGvX8569F9GRb9PcXXocJmj5wvhhei9z",
+     "balance": "2666259756970.93028",
+     "is_locked": 0,
+     "locked_detail": [],
+     "percent": "0.0303",
+     "tag": "",
+     "token_account": "EHQPpncJDsLdpskV7EfrR6pCZRkCqJJNcvgPRsBQzq8E"
+    },
+    {
+     "account": "8Mm46CsqxiyAputDUp2cXHg41HE3BfynTeMBDwzrMZQH",
+     "balance": "2598726344761.30940",
+     "is_locked": 0,
+     "locked_detail": [],
+     "percent": "0.0295",
+     "tag": "",
+     "token_account": "6jFRDDFQDCasLcWVMtixuu1eQCDnMhCttXktVeL7cEYM"
+    },
+    {
+     "account": "DDrxSAP14UxBJ9Xz2EaqM9WSTuavX6SuBNtsDpiVhGr6",
+     "balance": "2205333574888.81997",
+     "is_locked": 0,
+     "locked_detail": [],
+     "percent": "0.0251",
+     "tag": "",
+     "token_account": "EkJbghrin4HbD2Bx8sGQ4LWyY8DDksTnxJDsq2Tj8Hqb"
+    },
+    {
+     "account": "AVPKzX2QZ8E23SWR728yhMTnnqr9UjAZdgemfaE3qHg5",
+     "balance": "1781757000604.94809",
+     "is_locked": 0,
+     "locked_detail": [],
+     "percent": "0.0202",
+     "tag": "",
+     "token_account": "3G5o7G4EZFV6ayPHMMkigGRP51SgANqEUmCgu97X42x4"
+    },
+    {
+     "account": "2Ejnns2Fd5gsZdFJbnkZmQEwbrgoiMc2ikKcS2z2Ps3e",
+     "balance": "1575398408820.13976",
+     "is_locked": 0,
+     "locked_detail": [],
+     "percent": "0.0179",
+     "tag": "",
+     "token_account": "CDV3tvd7XwNez9crbEmJpPjdNXceM1Ro5iHqTiaUKt2w"
+    },
+    {
+     "account": "Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg",
+     "balance": "1156366417026.06544",
+     "is_locked": 0,
+     "locked_detail": [],
+     "percent": "0.0131",
+     "tag": "",
+     "token_account": "Ds3YuzGS7RVMJ85ddaGk6H1BZJZFAxAMxgcYe3JwPGHe"
+    },
+    {
+     "account": "1tjoQzWg21ceMAhyLVs4s2Zc1Pm27mLTcJ9EfEFu7km",
+     "balance": "1093922415477.89321",
+     "is_locked": 0,
+     "locked_detail": [],
+     "percent": "0.0124",
+     "tag": "",
+     "token_account": "3bYqu63xiF13prJMhwoxozTHGeRoLdkhWXyaJEfbsdCs"
+    }
+   ],
+   "lp_holders": [],
+   "metadata": {
+    "description": "The Official Bonk Inu token",
+    "name": "Bonk",
+    "symbol": "Bonk",
+    "uri": "https://arweave.net/QPC6FYdUn-3V8ytFNuoCS85S2tHAuiDblh6u3CIZLsw"
+   },
+   "metadata_mutable": {
+    "metadata_upgrade_authority": [
+     {
+      "address": "9AhKqLR67hwapvG8SA2JFXaCshXc9nALJjpKaHZrsbkw",
+      "malicious_address": 0
+     }
+    ],
+    "status": "1"
+   },
+   "mintable": {
+    "authority": [],
+    "status": "0"
+   },
+   "non_transferable": "0",
+   "total_supply": "87994262762627.8496",
+   "transfer_fee": {},
+   "transfer_fee_upgradable": {
+    "authority": [],
+    "status": "0"
+   },
+   "transfer_hook": [],
+   "transfer_hook_upgradable": {
+    "authority": [],
+    "status": "0"
+   },
+   "trusted_token": 0
+  }
+ }
+}

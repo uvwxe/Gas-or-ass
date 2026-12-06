@@ -25,6 +25,7 @@ Market data (price, liquidity, volume, pair count) comes from DexScreener. Ether
 - **Unknown verdict.** If confidence is below 0.5, the verdict is `unknown` and the score is `null`. The token was not checked well enough to judge.
 - **Critical flags.** Some findings are critical, for example a confirmed honeypot, a sell tax of 50% or more, a token that cannot be sold, or an active Solana freeze authority. A critical flag forces the verdict to `ass` with a score of at least 80, even when confidence is low.
 - **Failed checks are never safe.** A check whose source failed or timed out is left out of the score. It lowers confidence. It never counts as a 0 risk.
+- **Warnings set a floor.** One warning means at least `caution` (score ≥ 30). Two warnings, or no DEX liquidity, give a score of at least 45. Three or more warnings, or a creator with a history of rugs or honeypots, give at least 60 (`ass`). The summary always names the top flags. It says "looks fine" only when no warning or critical flag exists.
 - **Recognised tokens.** If a token is listed on a major exchange, on the GoPlus trusted list, or Jupiter-verified (Solana), some capability risks are discounted in the Trading, Liquidity, Contract and Holders checks. The matching flag says so.
 
 ## Run it locally

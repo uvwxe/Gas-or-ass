@@ -94,11 +94,24 @@ The most recent checks across all users (no personal data): `[{address, chain, v
 ### Scoring rules
 
 1. `confidence = sum(weight of checks with status "ok")`.
-2. `score = round( sum(risk*weight over ok checks) / confidence )` when confidence > 0.
-3. Any `critical` flag (e.g. confirmed honeypot, sell tax ≥ 50%, can't sell, Solana freeze authority still active) → verdict `ass`, and score is at least 80.
-4. Otherwise, if confidence < 0.5 → verdict `unknown`, and score is `null`.
-5. Otherwise score < 30 → `gas`, 30–59 → `caution`, ≥ 60 → `ass`.
-6. A failed check NEVER counts as safe.
+2. `base = round( sum(risk*weight over ok checks) / confidence )` when confidence > 0.
+3. Any `critical` flag (e.g. confirmed honeypot, sell tax ≥ 50%, can't sell, Solana freeze authority still active) → verdict `ass`, and score is `max(80, base)`.
+4. Otherwise, if confidence < 0.5 → verdict `unknown`, and score is `null`. Floors never apply to `unknown`.
+5. Otherwise `score = max(base, floor)`, where `floor` is the highest of:
+   - 30 if there is at least one *counted* warning (so the verdict is at least `caution`);
+   - 45 if there are 2 counted warnings, or the "No DEX liquidity found" warning is present (you cannot exit);
+   - 60 if there are 3 or more counted warnings, or the "No DEX liquidity found" warning plus at least one other counted warning;
+   - 60 for a flag that carries its own floor: the creator has a history of rugged tokens or honeypots (RugCheck "Creator history of rugged tokens", or GoPlus `honeypot_with_same_creator` > 0) on a token that is not established.
+6. Verdict: score < 30 → `gas`, 30–59 → `caution`, ≥ 60 → `ass`.
+7. Counted warnings exclude (a) every warning of a *recognised* token (CEX listed, GoPlus trusted list or Jupiter verified; shown by an info flag "Recognised token …"): these are demoted to `info` in `flags`, and (b) the creator-history warning of an *established* token (not recognised, but ≥ $1M liquidity and oldest pair ≥ 180 days): its deployer risk is 40 instead of 90 and the message says "established token, risk reduced". The established-token creator warning stays a `warning` in `flags` but cannot raise the score, so it is the only way a `gas` verdict carries a warning.
+8. A failed check NEVER counts as safe.
+
+Check risk details:
+- Liquidity depth risk: no liquidity 100 (warning, you cannot exit); < $10K 90 (warning "Very thin liquidity"); < $50K 70 (warning "Thin liquidity"); < $250K 40 (info); < $1M 20; < $5M 8; otherwise 0. Then LP lock: unknown lock +15, otherwise `+(100 - locked%) * 0.4` (both halved above $100K, quartered above $1M), and −10 when ≥ 90% of the LP is locked or burned. Recognised tokens are multiplied by 0.4.
+- Pair age (oldest DexScreener pair): < 24 h → warning "Pair created N h ago", liquidity risk +15; < 7 days → info "Pair created N days ago", +8.
+- Deployer: a creator history of rugs or honeypots sets deployer risk to 90 (40 for established tokens) and raises a warning.
+
+`summary` is built from the top flags: `ass` → "High risk (S/100): <up to 3 critical/warning flags>", `caution` → "Caution (S/100): …", for example "Caution (42/100): very thin liquidity ($9.5K); pair created 6 h ago." A `gas` verdict says "Looks fine (S/100): no major red flags found" only when there is no warning or critical flag at all; a `gas` verdict that still carries an excluded warning says "Low risk (S/100), but note: …". `unknown` says what could not be checked.
 
 ### Caching
 Results are cached by `(chain, address)` for `CACHE_TTL_SECONDS` (default 900). Solana addresses are case-sensitive and must not be lowercased. Results with confidence < 0.5 are cached for only 60 s.
