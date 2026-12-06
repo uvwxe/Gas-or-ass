@@ -2,198 +2,62 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Gas or Ass — Know what you're buying</title>
-  <meta name="description" content="Paste any Ethereum or Solana contract. Get a thermal risk reading in seconds.">
-  <meta name="theme-color" content="#FAFAF7">
-
-  <meta property="og:title" content="Gas or Ass">
-  <meta property="og:description" content="Thermal risk rating for any token. Free, instant, no signup.">
-  <meta property="og:type" content="website">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gas or Ass: token risk checker</title>
+  <meta name="description" content="Paste a token contract address, get a risk verdict, confidence and the evidence behind six checks. Ethereum, BSC, Base, Solana.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b6b3a'/%3E%3Ctext x='8' y='12' font-size='10' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'%3EG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-  <div id="orb-field" aria-hidden="true"></div>
-  <div id="grain" aria-hidden="true"></div>
-
-  <header class="topbar" data-reveal>
-    <a class="brand" href="/" aria-label="Gas or Ass home">
-      <span class="brand-mark" aria-hidden="true">
-        <span class="brand-mark__core"></span>
-        <span class="brand-mark__pulse"></span>
-      </span>
-      <span class="brand-word">Gas<span class="brand-or">or</span>Ass</span>
-    </a>
-    <nav class="topbar-nav" aria-label="Primary">
-      <a href="#how" class="topbar-link">How it works</a>
-      <a href="https://github.com/uvwxe/Gas-or-ass" target="_blank" rel="noopener" class="topbar-link">GitHub</a>
-      <a href="https://github.com/uvwxe/Gas-or-ass/releases/latest" target="_blank" rel="noopener" class="topbar-link topbar-link--cta">Get the extension</a>
-    </nav>
+  <a class="skip" href="#result">Skip to result</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./" aria-label="Gas or Ass, new check">Gas<span>or</span>Ass</a>
+      <span class="tag">token risk checker</span>
+      <nav class="top-nav" aria-label="Links">
+        <a href="https://github.com/uvwxe/Gas-or-ass" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="app">
-    <section class="hero" id="hero">
-      <div class="hero-eyebrow" data-reveal>
-        <span class="eyebrow-dot"></span>
-        <span>Free · No signup · 3 checks per day</span>
+  <main class="wrap">
+    <form id="form" class="form" autocomplete="off" role="search">
+      <label class="sr" for="addr">Token contract address</label>
+      <input id="addr" name="address" type="text" inputmode="text" spellcheck="false" autocapitalize="off" autocorrect="off" autofocus
+             placeholder="Paste token address: 0x… or Solana mint   ( / to focus, Esc to clear )">
+      <label class="sr" for="chain">Chain</label>
+      <select id="chain" name="chain">
+        <option value="">Auto-detect chain</option>
+        <option value="ethereum">Ethereum</option>
+        <option value="bsc">BSC</option>
+        <option value="base">Base</option>
+        <option value="solana">Solana</option>
+      </select>
+      <button id="go" type="submit" class="btn btn-primary">Check</button>
+    </form>
+
+    <div class="layout">
+      <div class="col-main">
+        <div id="result" aria-live="polite" aria-busy="false" tabindex="-1"></div>
       </div>
-
-      <h1 class="hero-title" data-reveal>
-        <span class="hero-line" style="--i:0">Know if it's</span>
-        <span class="hero-line hero-line--italic" style="--i:1"><em>gas</em>&nbsp;or&nbsp;<em>ass</em></span>
-        <span class="hero-line hero-line--small" style="--i:2">before you ape in.</span>
-      </h1>
-
-      <p class="hero-sub" data-reveal>
-        Paste any Ethereum or Solana contract. We run six independent risk checks — liquidity locks, holder concentration, honeypots, dev wallets, contract ownership, social proof — and give you a thermal reading in under five seconds.
-      </p>
-
-      <form class="composer" id="composer" data-reveal autocomplete="off">
-        <div class="composer-shell" data-state="idle">
-          <div class="composer-input-wrap">
-            <span class="composer-prefix" aria-hidden="true">→</span>
-            <input
-              class="composer-input"
-              id="address-input"
-              type="text"
-              spellcheck="false"
-              autocapitalize="off"
-              autocorrect="off"
-              placeholder="Paste contract address (0x… or base58)"
-              aria-label="Contract address"
-            >
-            <span class="composer-badge" id="chain-badge" aria-hidden="true"></span>
+      <aside class="col-side" aria-label="Recent checks">
+        <section class="panel" aria-labelledby="recent-h">
+          <div class="panel-head">
+            <h2 id="recent-h" class="panel-h">Recent, everyone</h2>
+            <button id="recent-refresh" type="button" class="btn btn-sm btn-quiet">Reload</button>
           </div>
-          <button class="composer-submit" id="check-btn" type="submit" disabled>
-            <span class="composer-submit__label">Analyze</span>
-            <span class="composer-submit__arrow" aria-hidden="true">→</span>
-          </button>
-        </div>
-        <div class="composer-meta" id="composer-meta" aria-live="polite"></div>
-      </form>
-
-      <div class="trust" data-reveal>
-        <div class="trust-item">
-          <span class="trust-num">6</span>
-          <span class="trust-label">Risk signals</span>
-        </div>
-        <div class="trust-divider" aria-hidden="true"></div>
-        <div class="trust-item">
-          <span class="trust-num">&lt;5s</span>
-          <span class="trust-label">Avg response</span>
-        </div>
-        <div class="trust-divider" aria-hidden="true"></div>
-        <div class="trust-item">
-          <span class="trust-num">2</span>
-          <span class="trust-label">Chains</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="result" id="result" data-state="empty" aria-live="polite">
-      <div class="result-rail" id="result-rail" hidden>
-        <div class="gauge" id="gauge">
-          <svg class="gauge-svg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <defs>
-              <linearGradient id="gauge-track" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%"   stop-color="#E6E2D9"/>
-                <stop offset="50%"  stop-color="#EFEADF"/>
-                <stop offset="100%" stop-color="#E6E2D9"/>
-              </linearGradient>
-              <linearGradient id="gauge-fill" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%"   stop-color="#00C896"/>
-                <stop offset="50%"  stop-color="#FF9500"/>
-                <stop offset="100%" stop-color="#FF3B30"/>
-              </linearGradient>
-              <filter id="gauge-glow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="6" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <path class="gauge-track" d="M 30 200 A 150 150 0 0 1 330 200" fill="none" stroke="url(#gauge-track)" stroke-width="22" stroke-linecap="round"/>
-            <path class="gauge-fill" id="gauge-fill" d="M 30 200 A 150 150 0 0 1 330 200" fill="none" stroke="url(#gauge-fill)" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
-            <g class="gauge-ticks" id="gauge-ticks" aria-hidden="true"></g>
-          </svg>
-          <div class="gauge-needle" id="gauge-needle" hidden>
-            <div class="gauge-needle__shaft"></div>
-            <div class="gauge-needle__tip"></div>
-          </div>
-          <div class="gauge-score" id="gauge-score" aria-live="polite">0</div>
-          <div class="gauge-label">RISK SCORE</div>
-        </div>
-
-        <div class="verdict" id="verdict" data-state="loading">
-          <div class="verdict-eyebrow" id="verdict-eyebrow">Analyzing contract</div>
-          <h2 class="verdict-title" id="verdict-title">
-            <span class="verdict-word" id="verdict-word">Standing by</span>
-          </h2>
-          <p class="verdict-desc" id="verdict-desc">Six signals running in parallel. Hold tight.</p>
-        </div>
-      </div>
-
-      <div class="breakdown" id="breakdown" hidden>
-        <header class="breakdown-head">
-          <h3 class="breakdown-title">What we found</h3>
-          <button class="breakdown-toggle" id="breakdown-toggle" type="button">Expand all</button>
-        </header>
-        <div class="breakdown-list" id="breakdown-list"></div>
-      </div>
-    </section>
-
-    <section class="how" id="how" data-reveal>
-      <div class="how-head">
-        <span class="how-eyebrow">Under the hood</span>
-        <h2 class="how-title">Six signals.<br>One <em>verdict.</em></h2>
-      </div>
-      <div class="how-grid">
-        <article class="how-card" data-reveal>
-          <span class="how-num">01</span>
-          <h3>Liquidity lock</h3>
-          <p>Is the liquidity pool burned or locked? Pulled liquidity is the #1 rug mechanic.</p>
-        </article>
-        <article class="how-card" data-reveal>
-          <span class="how-num">02</span>
-          <h3>Holder concentration</h3>
-          <p>Top 10 wallets owning &gt;60% of supply is a dump waiting to happen.</p>
-        </article>
-        <article class="how-card" data-reveal>
-          <span class="how-num">03</span>
-          <h3>Honeypot simulation</h3>
-          <p>Try to sell in a sandbox. If the contract blocks it, you can't exit either.</p>
-        </article>
-        <article class="how-card" data-reveal>
-          <span class="how-num">04</span>
-          <h3>Contract ownership</h3>
-          <p>Renounced = team can't mint more. Still owned = exit liquidity at any time.</p>
-        </article>
-        <article class="how-card" data-reveal>
-          <span class="how-num">05</span>
-          <h3>Dev wallet activity</h3>
-          <p>Wallets funded by the deployer. If they sell, you sell last.</p>
-        </article>
-        <article class="how-card" data-reveal>
-          <span class="how-num">06</span>
-          <h3>Social presence</h3>
-          <p>Real community or 4,000 bot followers bought in a Telegram farm.</p>
-        </article>
-      </div>
-    </section>
-
-    <footer class="footer" data-reveal>
-      <div class="footer-inner">
-        <span class="footer-mark">G<span class="footer-or">or</span>A</span>
-        <p>Not financial advice. We surface on-chain risk signals — you make the call.</p>
-        <span class="footer-meta">v1.0 · Built in a weekend</span>
-      </div>
-    </footer>
+          <div id="recent"></div>
+        </section>
+        <section class="panel" aria-labelledby="hist-h">
+          <div class="panel-head"><h2 id="hist-h" class="panel-h">Your history</h2></div>
+          <div id="history"></div>
+        </section>
+      </aside>
+    </div>
   </main>
 
+  <footer class="wrap foot">Risk signals, not advice. A missing or failed check is never counted as safe. Higher risk score = worse.</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
