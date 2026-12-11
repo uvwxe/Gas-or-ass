@@ -2,64 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gas or Ass</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/theme.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-<div class="popup-container">
-  <header class="popup-header">
-    <span class="popup-logo">&#x1F525;</span>
-    <span class="popup-title">Gas or Ass</span>
+<main id="app">
+  <header>
+    <img src="../icons/icon32.png" width="18" height="18" alt="">
+    <strong>Gas or Ass</strong>
+    <span class="dim">token risk</span>
+    <a href="#" id="settings-link">Settings</a>
   </header>
 
-  <div class="popup-body">
-    <div class="popup-input-wrap">
-      <input type="text" class="popup-input" id="address-input" placeholder="Paste token address..." spellcheck="false" autocomplete="off" autofocus>
-      <span class="popup-badge hidden" id="chain-badge"></span>
+  <form id="form" autocomplete="off">
+    <div class="row">
+      <input id="address" class="mono" type="text" spellcheck="false" placeholder="0x… or Solana address" aria-label="Token address">
+      <button type="button" id="paste" title="Paste address from clipboard">Paste</button>
     </div>
-
-    <button class="check-btn" id="check-btn">Check Token &#x2192;</button>
-    <p class="error-text" id="error-text"></p>
-    <p class="stats-line" id="stats-line">0 / 3 checks used today</p>
-
-    <div class="result-section hidden" id="result-section">
-      <div class="thermal-score" id="thermal-score"></div>
-      <div class="thermal-bar">
-        <div class="thermal-bar-track"></div>
-        <div class="thermal-bar-pointer" id="thermal-pointer" style="left:0%"><div class="thermal-bar-pointer-inner"></div></div>
-      </div>
-      <div class="thermal-zones">
-        <span class="thermal-zone thermal-zone--gas">GAS &#x2705;</span>
-        <span class="thermal-zone thermal-zone--caution">CAUTION &#x26A0;&#xFE0F;</span>
-        <span class="thermal-zone thermal-zone--ass">ASS &#x1F4A9;</span>
-      </div>
-
-      <div class="verdict" id="verdict">
-        <div class="verdict-emoji" id="verdict-emoji"></div>
-        <div class="verdict-content">
-          <div class="verdict-label" id="verdict-label"></div>
-          <div class="verdict-desc" id="verdict-desc"></div>
-        </div>
-      </div>
-
-      <div class="breakdown" id="breakdown">
-        <div class="breakdown-header">
-          <span>Scan Breakdown</span>
-          <button class="breakdown-toggle" id="breakdown-toggle">Expand All</button>
-        </div>
-        <div class="check-list" id="check-list"></div>
-      </div>
+    <div class="row">
+      <select id="chain" aria-label="Chain">
+        <option value="">Chain: auto-detect</option>
+        <option value="ethereum">Ethereum</option>
+        <option value="bsc">BNB Chain</option>
+        <option value="base">Base</option>
+        <option value="solana">Solana</option>
+      </select>
+      <button type="submit" id="check" class="primary">Check</button>
     </div>
-  </div>
+  </form>
 
-  <footer class="popup-footer">
-    <a href="#" class="footer-link" id="settings-link">Settings</a>
-  </footer>
-</div>
-<script src="popup.js"></script>
+  <p id="status" class="dim" role="status"></p>
+  <section id="result" class="hidden"></section>
+</main>
+<script type="module" src="popup.js"></script>
 </body>
 </html>

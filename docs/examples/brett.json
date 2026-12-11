@@ -1,0 +1,320 @@
+{
+  "api_version": 2,
+  "address": "0x532f27101965dd16442e59d40670faf5ebb142e4",
+  "chain": "base",
+  "verdict": "gas",
+  "score": 14,
+  "confidence": 1.0,
+  "summary": "Low risk (14/100), but note: creator has deployed 3 other honeypot(s) (established token, risk reduced).",
+  "flags": [
+    {
+      "severity": "warning",
+      "check": "deployer",
+      "message": "Creator has deployed 3 other honeypot(s) (established token, risk reduced)"
+    }
+  ],
+  "market": {
+    "name": "Brett",
+    "symbol": "BRETT",
+    "price_usd": 0.002931,
+    "liquidity_usd": 1327103.66,
+    "fdv_usd": 29054745.0,
+    "volume_24h_usd": 94928.49,
+    "price_change_24h_pct": 16.65,
+    "pair_count": 30,
+    "pair_created_at": "2024-02-24T06:59:43Z",
+    "dex": "uniswap",
+    "pair_url": "https://dexscreener.com/base/0xba3f945812a83471d709bce9c3ca699a19fb46f7"
+  },
+  "checks": {
+    "trading": {
+      "label": "Trading",
+      "status": "ok",
+      "risk": 0,
+      "weight": 0.25,
+      "summary": "Buy tax 0.0%, sell tax 0.0%; no honeypot detected.",
+      "evidence": [
+        {
+          "label": "honeypot.is simulation",
+          "value": "buy and sell succeeded"
+        },
+        {
+          "label": "GoPlus honeypot flag",
+          "value": "no"
+        },
+        {
+          "label": "Buy tax",
+          "value": "0.0%"
+        },
+        {
+          "label": "Sell tax",
+          "value": "0.0%"
+        },
+        {
+          "label": "Buying is disabled",
+          "value": "no"
+        },
+        {
+          "label": "Owner can set a custom tax per wallet",
+          "value": "no"
+        },
+        {
+          "label": "Owner can pause all transfers",
+          "value": "no"
+        },
+        {
+          "label": "Owner can change buy/sell taxes",
+          "value": "no"
+        },
+        {
+          "label": "Trading cooldown between trades",
+          "value": "no"
+        },
+        {
+          "label": "Owner can change max transaction/holding limits",
+          "value": "no"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/8453/0x532f27101965dd16442e59d40670faf5ebb142e4"
+        },
+        {
+          "name": "honeypot.is",
+          "url": "https://honeypot.is/base?address=0x532f27101965dd16442e59d40670faf5ebb142e4"
+        }
+      ]
+    },
+    "liquidity": {
+      "label": "Liquidity",
+      "status": "ok",
+      "risk": 18,
+      "weight": 0.25,
+      "summary": "$1.33M of liquidity, 0% locked or burned.",
+      "evidence": [
+        {
+          "label": "Total liquidity",
+          "value": "$1.33M"
+        },
+        {
+          "label": "Pairs on base",
+          "value": "30"
+        },
+        {
+          "label": "Pool uniswap",
+          "value": "$690.8K"
+        },
+        {
+          "label": "Pool aerodrome",
+          "value": "$433.6K"
+        },
+        {
+          "label": "Pool pancakeswap",
+          "value": "$106.8K"
+        },
+        {
+          "label": "LP holders listed",
+          "value": "10"
+        },
+        {
+          "label": "LP locked or burned",
+          "value": "0.0%"
+        },
+        {
+          "label": "Pair age",
+          "value": "1017 days"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DexScreener",
+          "url": "https://dexscreener.com/base/0x532f27101965dd16442e59d40670faf5ebb142e4"
+        },
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/8453/0x532f27101965dd16442e59d40670faf5ebb142e4"
+        },
+        {
+          "name": "honeypot.is",
+          "url": "https://honeypot.is/base?address=0x532f27101965dd16442e59d40670faf5ebb142e4"
+        }
+      ]
+    },
+    "contract": {
+      "label": "Contract",
+      "status": "ok",
+      "risk": 0,
+      "weight": 0.2,
+      "summary": "No dangerous owner privileges found.",
+      "evidence": [
+        {
+          "label": "Owner",
+          "value": "renounced (zero address)"
+        },
+        {
+          "label": "Source code verified",
+          "value": "yes"
+        },
+        {
+          "label": "Upgradeable proxy",
+          "value": "no"
+        },
+        {
+          "label": "Mintable",
+          "value": "no"
+        },
+        {
+          "label": "Has blacklist function",
+          "value": "no"
+        },
+        {
+          "label": "Hidden owner",
+          "value": "no"
+        },
+        {
+          "label": "Can self-destruct",
+          "value": "no"
+        },
+        {
+          "label": "Makes external calls",
+          "value": "no"
+        },
+        {
+          "label": "Can take back ownership",
+          "value": "no"
+        },
+        {
+          "label": "Owner can change balances",
+          "value": "no"
+        },
+        {
+          "label": "Etherscan verification",
+          "value": "unavailable (no ETHERSCAN_API_KEY)"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/8453/0x532f27101965dd16442e59d40670faf5ebb142e4"
+        },
+        {
+          "name": "honeypot.is",
+          "url": "https://honeypot.is/base?address=0x532f27101965dd16442e59d40670faf5ebb142e4"
+        },
+        {
+          "name": "BaseScan",
+          "url": "https://basescan.org/token/0x532f27101965dd16442e59d40670faf5ebb142e4"
+        }
+      ]
+    },
+    "holders": {
+      "label": "Holders",
+      "status": "ok",
+      "risk": 30,
+      "weight": 0.15,
+      "summary": "Top holder owns 12.0% and the top 10 own 32.6% of supply across 911,091 holders.",
+      "evidence": [
+        {
+          "label": "Top holder (excl. LP/burn/locked)",
+          "value": "12.0% (0x7061\u20265268)"
+        },
+        {
+          "label": "Top 10 holders (excl. LP/burn/locked)",
+          "value": "32.6%"
+        },
+        {
+          "label": "Holder count",
+          "value": "911,091"
+        },
+        {
+          "label": "#1 wallet",
+          "value": "11.98%  0x7061f0b28f5a95aae717905bb59aa4e08c165268"
+        },
+        {
+          "label": "#2 wallet",
+          "value": "3.81%  0xbaed383ede0e5d9d72430661f3285daa77e9439f"
+        },
+        {
+          "label": "#3 wallet",
+          "value": "3.41%  0x9ba188e4b2c46c15450ea5eac83a048e5e5d9444"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/8453/0x532f27101965dd16442e59d40670faf5ebb142e4"
+        }
+      ]
+    },
+    "deployer": {
+      "label": "Deployer",
+      "status": "ok",
+      "risk": 40,
+      "weight": 0.1,
+      "summary": "Creator holds 0.00% of supply. Creator has a rug or honeypot history.",
+      "evidence": [
+        {
+          "label": "Creator",
+          "value": "0x21c3de23d98caddc406e3d31b25e807addf33633"
+        },
+        {
+          "label": "Creator holds",
+          "value": "0.00%"
+        },
+        {
+          "label": "Owner holds",
+          "value": "0.00%"
+        },
+        {
+          "label": "Honeypots by same creator",
+          "value": "3"
+        }
+      ],
+      "sources": [
+        {
+          "name": "GoPlus",
+          "url": "https://gopluslabs.io/token-security/8453/0x532f27101965dd16442e59d40670faf5ebb142e4"
+        }
+      ]
+    },
+    "socials": {
+      "label": "Socials",
+      "status": "ok",
+      "risk": 10,
+      "weight": 0.05,
+      "summary": "Website and 2 social link(s) listed.",
+      "evidence": [
+        {
+          "label": "Website",
+          "value": "https://www.basedbrett.com/"
+        },
+        {
+          "label": "Twitter",
+          "value": "https://twitter.com/BasedBrett"
+        },
+        {
+          "label": "Telegram",
+          "value": "https://t.me/basedbrett"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DexScreener",
+          "url": "https://dexscreener.com/base/0x532f27101965dd16442e59d40670faf5ebb142e4"
+        }
+      ]
+    }
+  },
+  "links": {
+    "explorer": "https://basescan.org/token/0x532f27101965dd16442e59d40670faf5ebb142e4",
+    "dexscreener": "https://dexscreener.com/base/0x532f27101965dd16442e59d40670faf5ebb142e4",
+    "rugcheck": null
+  },
+  "meta": {
+    "checked_at": "2026-12-06T19:54:06Z",
+    "cached": false,
+    "cache_age_seconds": 0,
+    "duration_ms": 312
+  }
+}

@@ -37,3 +37,19 @@ desktop.ini
 *.log
 tmp/
 .cache/
+
+# Local env and databases
+.env.local
+.env.*.local
+*.sqlite
+*.sqlite3-journal
+*.db-journal
+!.env.example
+
+# Coverage and tool caches
+.coverage
+htmlcov/
+.ruff_cache/
+
+# macOS
+.DS_Store

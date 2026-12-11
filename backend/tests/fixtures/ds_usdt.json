@@ -1,0 +1,114 @@
+[
+ {
+  "chainId": "ethereum",
+  "dexId": "curve",
+  "url": "https://dexscreener.com/ethereum/0xef3a1cae64848f9eb25022de4dcb77b40affe419-0xdac17f958d2ee523a2206206994597c13d831ec7-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "pairAddress": "0xEf3a1CaE64848F9eB25022de4DCb77b40afFe419-0xdAC17F958D2ee523a2206206994597C13D831ec7-0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+  "labels": [
+   "stbl"
+  ],
+  "baseToken": {
+   "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "name": "Tether USD",
+   "symbol": "USDT"
+  },
+  "quoteToken": {
+   "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "name": "USD Coin",
+   "symbol": "USDC"
+  },
+  "priceNative": "0.9992",
+  "priceUsd": "0.9992",
+  "volume": {
+   "h24": 4626.73,
+   "h6": 325.04,
+   "h1": 33.14
+  },
+  "priceChange": {
+   "h1": -0.01,
+   "h6": 0.01,
+   "h24": 0.1
+  },
+  "liquidity": {
+   "base": 752.3362,
+   "quote": 416.8095,
+   "usd": 1168.6
+  },
+  "fdv": 80223710709,
+  "marketCap": 172553302179,
+  "pairCreatedAt": 1774509491000
+ },
+ {
+  "chainId": "ethereum",
+  "dexId": "curve",
+  "url": "https://dexscreener.com/ethereum/0xef3a1cae64848f9eb25022de4dcb77b40affe419-0xdac17f958d2ee523a2206206994597c13d831ec7-0x6b175474e89094c44da98b954eedeac495271d0f",
+  "pairAddress": "0xEf3a1CaE64848F9eB25022de4DCb77b40afFe419-0xdAC17F958D2ee523a2206206994597C13D831ec7-0x6B175474E89094C44Da98b954EedeAC495271d0F",
+  "labels": [
+   "stbl"
+  ],
+  "baseToken": {
+   "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "name": "Tether USD",
+   "symbol": "USDT"
+  },
+  "quoteToken": {
+   "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+   "name": "Dai Stablecoin",
+   "symbol": "DAI"
+  },
+  "priceNative": "0.9993",
+  "priceUsd": "0.9993",
+  "volume": {
+   "h24": 6388.75,
+   "h6": 1249.95,
+   "h1": 38.75
+  },
+  "priceChange": {
+   "h1": -0.01,
+   "h6": 0.01,
+   "h24": 0.04
+  },
+  "liquidity": {
+   "base": 744.2294,
+   "quote": 414.6451,
+   "usd": 1158.38
+  },
+  "fdv": 80228457434,
+  "marketCap": 172563511918,
+  "pairCreatedAt": 1774509491000
+ },
+ {
+  "chainId": "ethereum",
+  "dexId": "curve",
+  "url": "https://dexscreener.com/ethereum/0x31b46c84e4fb0704de69dbf4b054b5cb81aa3736-0xdac17f958d2ee523a2206206994597c13d831ec7-0x6b175474e89094c44da98b954eedeac495271d0f",
+  "pairAddress": "0x31b46c84e4fb0704dE69DBf4B054b5Cb81Aa3736-0xdAC17F958D2ee523a2206206994597C13D831ec7-0x6B175474E89094C44Da98b954EedeAC495271d0F",
+  "labels": [
+   "stbl"
+  ],
+  "baseToken": {
+   "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "name": "Tether USD",
+   "symbol": "USDT"
+  },
+  "quoteToken": {
+   "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+   "name": "Dai Stablecoin",
+   "symbol": "DAI"
+  },
+  "priceNative": "0.9992",
+  "priceUsd": "0.9992",
+  "volume": {
+   "h24": 0.1,
+   "h6": 0.1
+  },
+  "priceChange": {},
+  "liquidity": {
+   "base": 236.3275,
+   "quote": 223.9241,
+   "usd": 460.07
+  },
+  "fdv": 80223278102,
+  "marketCap": 172552371685,
+  "pairCreatedAt": 1706499947000
+ }
+]

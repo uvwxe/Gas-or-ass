@@ -1,0 +1,290 @@
+{
+ "code": 1,
+ "message": "OK",
+ "result": {
+  "0x532f27101965dd16442e59d40670faf5ebb142e4": {
+   "anti_whale_modifiable": "0",
+   "buy_tax": "0",
+   "can_take_back_ownership": "0",
+   "cannot_buy": "0",
+   "cannot_sell_all": "0",
+   "creator_address": "0x21c3de23d98caddc406e3d31b25e807addf33633",
+   "creator_balance": "0",
+   "creator_percent": "0.000000",
+   "dex": [
+    {
+     "liquidity_type": "UniV3",
+     "name": "UniswapV3",
+     "liquidity": "112723.258378890272612811970000000000",
+     "pool_fee": "0.01",
+     "pair": "0xba3f945812a83471d709bce9c3ca699a19fb46f7"
+    },
+    {
+     "liquidity_type": "UniV3",
+     "name": "UniswapV3",
+     "liquidity": "43578.917120800663703429990000000000",
+     "pool_fee": "0.003",
+     "pair": "0x76bf0abd20f1e0155ce40a62615a90a709a6c3d8"
+    }
+   ],
+   "external_call": "0",
+   "hidden_owner": "0",
+   "holder_count": "909918",
+   "holders": [
+    {
+     "address": "0x7061f0b28f5a95aae717905bb59aa4e08c165268",
+     "tag": "",
+     "is_contract": 0,
+     "balance": "1198385450.295236916082918619",
+     "percent": "0.119838574462161282",
+     "is_locked": 0
+    },
+    {
+     "address": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
+     "tag": "",
+     "is_contract": 0,
+     "balance": "381365862.224600505328733324",
+     "percent": "0.038136595588898210",
+     "is_locked": 0
+    },
+    {
+     "address": "0x9ba188e4b2c46c15450ea5eac83a048e5e5d9444",
+     "tag": "",
+     "is_contract": 0,
+     "balance": "340637619.289960528048497406",
+     "percent": "0.034063770295138679",
+     "is_locked": 0
+    },
+    {
+     "address": "0x0529ea5885702715e83923c59746ae8734c553b7",
+     "tag": "",
+     "is_contract": 0,
+     "balance": "325816332.425630318234447017",
+     "percent": "0.032581641244691254",
+     "is_locked": 0
+    },
+    {
+     "address": "0x388e263cd180409701c6f34dd7ba45e33babc997",
+     "tag": "",
+     "is_contract": 1,
+     "balance": "306351804.577526615910397406",
+     "percent": "0.030635187981827354",
+     "is_locked": 0
+    },
+    {
+     "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+     "tag": "",
+     "is_contract": 0,
+     "balance": "228443467.360045996664463115",
+     "percent": "0.022844352346631617",
+     "is_locked": 0
+    },
+    {
+     "address": "0x377b8ce04761754e8ac153b47805a9cf6b190873",
+     "tag": "",
+     "is_contract": 0,
+     "balance": "130398626.990899373529487405",
+     "percent": "0.013039865901711873",
+     "is_locked": 0
+    },
+    {
+     "address": "0xc0675f83b706bf36b65c5a89afb30f5d48203d00",
+     "tag": "",
+     "is_contract": 0,
+     "balance": "129622816.178638448668457645",
+     "percent": "0.012962284801431678",
+     "is_locked": 0
+    },
+    {
+     "address": "0x21bca832ce1e3dff27f163f4e714f3b4cf6adfe8",
+     "tag": "",
+     "is_contract": 0,
+     "balance": "113116529.54589247461542926",
+     "percent": "0.011311655732758674",
+     "is_locked": 0
+    },
+    {
+     "address": "0xb0a3a2b60e969afd26561429aa4c1444c57e4411",
+     "tag": "",
+     "is_contract": 0,
+     "balance": "104660915.38",
+     "percent": "0.010466094108497490",
+     "is_locked": 0
+    }
+   ],
+   "honeypot_with_same_creator": "3",
+   "is_anti_whale": "0",
+   "is_blacklisted": "0",
+   "is_honeypot": "0",
+   "is_in_dex": "1",
+   "is_mintable": "0",
+   "is_open_source": "1",
+   "is_proxy": "0",
+   "is_whitelisted": "1",
+   "lp_holder_count": "39",
+   "lp_holders": [
+    {
+     "address": "0x18a83e1d022c9ccf8eef7444d03a0bf53fd88333",
+     "tag": "",
+     "value": "9512.33486747660487321039",
+     "is_contract": 0,
+     "balance": "4622.417790560263207952",
+     "percent": "0.811750576944153899",
+     "NFT_list": [
+      {
+       "value": "9512.33486747660487321039",
+       "NFT_id": "54893",
+       "amount": "4622.417790560263207952",
+       "in_effect": "1",
+       "NFT_percentage": "0.811750576944153899"
+      }
+     ],
+     "is_locked": 0
+    },
+    {
+     "address": "0x04747c94f0b5019a3d23ae1757a1033b875974f2",
+     "tag": "",
+     "value": "633.7537502128761815043",
+     "is_contract": 0,
+     "balance": "5679.830097016009696315",
+     "percent": "0.054082407688859541",
+     "NFT_list": [
+      {
+       "value": "633.7537502128761815043",
+       "NFT_id": "6808062",
+       "amount": "5679.830097016009696315",
+       "in_effect": "1",
+       "NFT_percentage": "0.054082407688859541"
+      }
+     ],
+     "is_locked": 0
+    },
+    {
+     "address": "0x3521c436b438ea437c60989d3b3b70d5fa75ab80",
+     "tag": "",
+     "value": "421.23329136691709263726",
+     "is_contract": 0,
+     "balance": "204.693830391529931703",
+     "percent": "0.035946628462827379",
+     "NFT_list": [
+      {
+       "value": "421.23329136691709263726",
+       "NFT_id": "79148",
+       "amount": "204.693830391529931703",
+       "in_effect": "1",
+       "NFT_percentage": "0.035946628462827379"
+      }
+     ],
+     "is_locked": 0
+    },
+    {
+     "address": "0x7d27cdfbfcc878f7e7349e216d44204bfd2afd55",
+     "tag": "",
+     "value": "395.17912912878265856171",
+     "is_contract": 1,
+     "balance": "1965.192601508481646258",
+     "percent": "0.033723254125900502",
+     "NFT_list": [
+      {
+       "value": "103.32214135304370437549",
+       "NFT_id": "6821091",
+       "amount": "656.83908459526600979",
+       "in_effect": "0",
+       "NFT_percentage": "0.008817163085921494"
+      },
+      {
+       "value": "70.62551732418616990718",
+       "NFT_id": "6501589",
+       "amount": "342.01753754723045155",
+       "in_effect": "1",
+       "NFT_percentage": "0.006026943461684063"
+      },
+      {
+       "value": "63.99412086218935194511",
+       "NFT_id": "6822912",
+       "amount": "192.953884423133715044",
+       "in_effect": "1",
+       "NFT_percentage": "0.005461042452208843"
+      },
+      {
+       "value": "55.83752335152273169496",
+       "NFT_id": "6500616",
+       "amount": "297.180252047300743171",
+       "in_effect": "1",
+       "NFT_percentage": "0.004764985929028294"
+      },
+      {
+       "value": "52.28586829056937361247",
+       "NFT_id": "6501587",
+       "amount": "253.204289310533873313",
+       "in_effect": "1",
+       "NFT_percentage": "0.004461899664194104"
+      },
+      {
+       "value": "31.29833183004172948089",
+       "NFT_id": "5757595",
+       "amount": "59.40704549903354242",
+       "in_effect": "1",
+       "NFT_percentage": "0.002670894083774583"
+      },
+      {
+       "value": "9.97047824342093832774",
+       "NFT_id": "6484734",
+       "amount": "76.14269229170478871",
+       "in_effect": "1",
+       "NFT_percentage": "0.000850846987544405"
+      },
+      {
+       "value": "3.96754500637418927392",
+       "NFT_id": "5928998",
+       "amount": "54.903467136022100123",
+       "in_effect": "1",
+       "NFT_percentage": "0.000338576910174579"
+      },
+      {
+       "value": "3.87760286743446994395",
+       "NFT_id": "6484744",
+       "amount": "32.544348658256422137",
+       "in_effect": "0",
+       "NFT_percentage": "0.000330901551370135"
+      }
+     ],
+     "is_locked": 0
+    },
+    {
+     "address": "0xf2e16487621c145f56ddaa6aeb1fa68ce94b08de",
+     "tag": "",
+     "value": "258.0059850265232348087",
+     "is_contract": 1,
+     "balance": "1235.062965890741392406",
+     "percent": "0.022017360628924481",
+     "NFT_list": [
+      {
+       "value": "258.0059850265232348087",
+       "NFT_id": "6496328",
+       "amount": "1235.062965890741392406",
+       "in_effect": "0",
+       "NFT_percentage": "0.022017360628924481"
+      }
+     ],
+     "is_locked": 0
+    }
+   ],
+   "lp_total_supply": "15660.93512076841",
+   "owner_address": "0x0000000000000000000000000000000000000000",
+   "owner_balance": "0",
+   "owner_change_balance": "0",
+   "owner_percent": "0.0",
+   "personal_slippage_modifiable": "0",
+   "selfdestruct": "0",
+   "sell_tax": "0",
+   "slippage_modifiable": "0",
+   "token_name": "Brett",
+   "token_symbol": "BRETT",
+   "total_supply": "9999997543.9763262484467729",
+   "trading_cooldown": "0",
+   "transfer_pausable": "0",
+   "transfer_tax": "0"
+  }
+ }
+}

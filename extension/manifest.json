@@ -1,41 +1,48 @@
 {
   "manifest_version": 3,
-  "name": "Gas or Ass \u2014 Crypto Scam Checker",
-  "version": "1.0.0",
-  "description": "Check if a crypto token is legit or a scam before you ape in. Thermal risk rating for Solana and Ethereum tokens.",
+  "name": "Gas or Ass - Token Risk Scanner",
+  "version": "2.0.0",
+  "description": "Check a crypto token for rug-pull and scam risk before you buy. Supports Ethereum, BNB Chain, Base and Solana.",
   "homepage_url": "https://github.com/uvwxe/Gas-or-ass",
+  "minimum_chrome_version": "111",
   "icons": {
-    "16": "icons/icon16.svg",
-    "48": "icons/icon48.svg",
-    "128": "icons/icon128.svg"
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   },
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "Gas or Ass \u2014 Check this token",
+    "default_title": "Gas or Ass - check a token",
     "default_icon": {
-      "16": "icons/icon16.svg",
-      "48": "icons/icon48.svg",
-      "128": "icons/icon128.svg"
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
     }
   },
-  "permissions": ["storage"],
-  "host_permissions": ["http://localhost:8000/*", "http://127.0.0.1:8000/*", "https://dexscreener.com/*", "https://coinmarketcap.com/*", "https://birdeye.so/*", "https://www.coingecko.com/*", "https://etherscan.io/*", "https://solscan.io/*"],
+  "permissions": ["storage", "clipboardRead"],
+  "host_permissions": ["http://localhost/*", "http://127.0.0.1/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
   "background": {
-    "service_worker": "background/service-worker.js"
+    "service_worker": "background/service-worker.js",
+    "type": "module"
   },
   "content_scripts": [
     {
-      "matches": ["https://dexscreener.com/*", "https://coinmarketcap.com/*", "https://birdeye.so/*", "https://www.coingecko.com/*", "https://etherscan.io/*", "https://solscan.io/*"],
+      "matches": [
+        "https://dexscreener.com/*",
+        "https://coinmarketcap.com/*",
+        "https://birdeye.so/*",
+        "https://www.coingecko.com/*",
+        "https://etherscan.io/*",
+        "https://bscscan.com/*",
+        "https://basescan.org/*",
+        "https://solscan.io/*"
+      ],
       "js": ["content/content.js"],
-      "css": ["content/content.css"],
       "run_at": "document_idle"
     }
   ],
-  "options_page": "options/options.html",
-  "web_accessible_resources": [
-    {
-      "resources": ["shared/*"],
-      "matches": ["<all_urls>"]
-    }
-  ]
+  "options_ui": { "page": "options/options.html", "open_in_tab": true }
 }

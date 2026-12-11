@@ -1,84 +1,112 @@
-import httpx
-from config import ETHERSCAN_API_KEY, SOLSCAN_API_KEY, RUGCHECK_BASE, DEXSCREENER_BASE
+"""Holders: concentration of supply among non-infrastructure wallets."""
+from __future__ import annotations
+
+from typing import Optional
+
+from context import DataContext
+from models import CheckResult
+
+from .base import (ZERO_ADDRS, Flags, failed, flag01, gather_sources, is_trusted, num, pct, result,
+                   src_goplus, src_rugcheck, unavailable)
+
+CHECK = "holders"
+_INFRA_TAGS = ("burn", "null", "dead", "lock", "pool", "pair", "uniswap", "pancake", "raydium", "orca",
+               "meteora", "vault", "bridge", "staking", "dex", "amm", "liquidity")
 
 
-async def check_holder_concentration(chain: str, address: str, client: httpx.AsyncClient) -> dict:
-    if chain == "solana":
-        return await _check_holders_solana(address, client)
-    return await _check_holders_ethereum(address, client)
+def _top1_risk(p: float) -> float:
+    return 0 if p < 5 else 10 if p < 10 else 30 if p < 20 else 50 if p < 30 else 75 if p < 50 else 95
 
 
-async def _check_holders_solana(address: str, client: httpx.AsyncClient) -> dict:
-    try:
-        r = await client.get(f"{RUGCHECK_BASE}/tokens/{address}/report", timeout=10)
-        r.raise_for_status()
-        data = r.json()
-        top_holders = data.get("topHolders", [])
-        if not top_holders:
-            return {"status": "ok", "score": 25, "detail": "No holder data available"}
-        total_pct = sum(h.get("pct", 0) for h in top_holders[:10])
-        owner_pct = top_holders[0].get("pct", 0) if top_holders else 0
-        if owner_pct > 90:
-            return {"status": "ok", "score": 50, "detail": f"Critical: owner holds {owner_pct:.1f}% — extreme rug risk"}
-        elif owner_pct > 50:
-            return {"status": "ok", "score": 40, "detail": f"Owner holds {owner_pct:.1f}% — high centralization"}
-        elif total_pct > 80:
-            return {"status": "ok", "score": 30, "detail": f"Top holders own {total_pct:.1f}% — concentrated supply"}
-        elif total_pct > 50:
-            return {"status": "ok", "score": 15, "detail": f"Moderate concentration: top holders at {total_pct:.1f}%"}
-        return {"status": "ok", "score": 5, "detail": f"Supply distributed: top holders at {total_pct:.1f}%"}
-    except httpx.HTTPStatusError as e:
-        return {"status": "error", "score": 0, "detail": f"Could not check holders: HTTP {e.response.status_code}"}
-    except httpx.TimeoutException:
-        return {"status": "error", "score": 0, "detail": "Could not check holders: request timed out"}
-    except Exception as e:
-        return {"status": "error", "score": 0, "detail": f"Could not check holders: {e}"}
+def _top10_risk(p: float) -> float:
+    return 0 if p < 25 else 15 if p < 40 else 35 if p < 55 else 55 if p < 70 else 75 if p < 85 else 90
 
 
-async def _check_holders_ethereum(address: str, client: httpx.AsyncClient) -> dict:
-    try:
-        r = await client.get(
-            f"https://api.etherscan.io/api",
-            params={
-                "module": "token",
-                "action": "tokenholderlist",
-                "contractaddress": address,
-                "page": 1,
-                "offset": 10,
-                "apikey": ETHERSCAN_API_KEY,
-            },
-            timeout=10,
-        )
-        r.raise_for_status()
-        data = r.json()
-        if data.get("status") != "1":
-            return {"status": "error", "score": 0, "detail": "Could not fetch holder data from Etherscan"}
-        holders = data.get("result", [])
-        if not holders:
-            return {"status": "ok", "score": 30, "detail": "No holder data — possible honeypot or new token"}
-        total_supply = 0.0
-        balances = []
-        for h in holders:
-            bal = float(h.get("TokenHolderQuantity", 0))
-            balances.append(bal)
-            total_supply += bal
-        if total_supply == 0:
-            return {"status": "ok", "score": 30, "detail": "Zero total supply — suspicious"}
-        balances.sort(reverse=True)
-        top10_pct = sum(balances[:10]) / total_supply * 100
-        top1_pct = balances[0] / total_supply * 100
-        if top1_pct > 80:
-            return {"status": "ok", "score": 50, "detail": f"Critical: top holder owns {top1_pct:.1f}%"}
-        elif top1_pct > 50:
-            return {"status": "ok", "score": 40, "detail": f"Top holder owns {top1_pct:.1f}% — high centralization"}
-        elif top10_pct > 80:
-            return {"status": "ok", "score": 30, "detail": f"Top 10 holders own {top10_pct:.1f}%"}
-        elif top10_pct > 50:
-            return {"status": "ok", "score": 15, "detail": f"Moderate concentration: top 10 at {top10_pct:.1f}%"}
-        return {"status": "ok", "score": 5, "detail": f"Supply distributed: top 10 at {top10_pct:.1f}%"}
-    except httpx.HTTPStatusError as e:
-        return {"status": "error", "score": 0, "detail": f"Could not check holders: HTTP {e.response.status_code}"}
-    except httpx.TimeoutException:
-        return {"status": "error", "score": 0, "detail": "Could not check holders: request timed out"}
-    except Exception as e:
-        return {"status": "error", "score": 0, "detail": f"Could not check holders: {e}"}
+def _evm_rows(gp: dict) -> tuple[list[tuple[str, float, bool]], int]:
+    """[(address, percent_of_supply, excluded)] and number excluded."""
+    lp_addrs = {str(h.get("address", "")).lower() for h in gp.get("lp_holders") or []}
+    rows, ex = [], 0
+    for h in gp.get("holders") or []:
+        addr = str(h.get("address", "")).lower()
+        pc = (num(h.get("percent")) or 0) * 100
+        tag = (h.get("tag") or "").lower()
+        excluded = (addr in ZERO_ADDRS or addr in lp_addrs or bool(flag01(h, "is_locked"))
+                    or any(t in tag for t in _INFRA_TAGS) or (bool(tag) and bool(h.get("is_contract"))))
+        ex += excluded
+        rows.append((addr, pc, excluded))
+    return rows, ex
+
+
+def _sol_rows(rc: dict, gp: dict) -> tuple[list[tuple[str, float, bool]], int]:
+    rows, ex = [], 0
+    if rc and rc.get("topHolders"):
+        known = rc.get("knownAccounts") or {}
+        lockers = set((rc.get("lockers") or {}).keys()) | set((rc.get("lockerOwners") or {}).keys())
+        for h in rc["topHolders"]:
+            addr = h.get("owner") or h.get("address") or ""
+            excluded = (h.get("address") in known or addr in known or addr in lockers
+                        or h.get("address") in lockers or addr in ZERO_ADDRS)
+            ex += excluded
+            rows.append((addr, num(h.get("pct"), 0) or 0, excluded))
+        return rows, ex
+    for h in (gp or {}).get("holders") or []:
+        addr = h.get("account") or h.get("token_account") or ""
+        tag = (h.get("tag") or "").lower()
+        excluded = bool(flag01(h, "is_locked")) or any(t in tag for t in _INFRA_TAGS) or addr in ZERO_ADDRS
+        ex += excluded
+        rows.append((addr, (num(h.get("percent")) or 0) * 100, excluded))
+    return rows, ex
+
+
+async def analyze(ctx: DataContext) -> CheckResult:
+    sol = ctx.chain.kind == "solana"
+    fetch = dict(gp=ctx.goplus())
+    fetch["rc" if sol else "hp"] = ctx.rugcheck() if sol else ctx.honeypot()
+    data, errs = await gather_sources(**fetch)
+    sources = [src_goplus(ctx)] + ([src_rugcheck(ctx)] if sol else [])
+    if "gp" not in data and "rc" not in data:
+        return failed(CHECK, errs, sources)
+    gp, rc = data.get("gp") or {}, data.get("rc") or {}
+    hp = data.get("hp") or {}
+    rows, n_ex = _sol_rows(rc, gp) if sol else _evm_rows(gp)
+    count = None
+    for v in ((rc or {}).get("totalHolders"), (hp.get("token") or {}).get("totalHolders"), (gp or {}).get("holder_count")):
+        if num(v) is not None and num(v) > 0:
+            count = int(num(v))
+            break
+    kept = sorted((r for r in rows if not r[2]), key=lambda r: r[1], reverse=True)
+    if not kept:
+        return unavailable(CHECK, "No holder distribution data is available for this token.", sources)
+
+    top1 = kept[0][1]
+    top10 = sum(r[1] for r in kept[:10])
+    fl, ev = Flags(CHECK), []
+    ev.append(("Top holder (excl. LP/burn/locked)", f"{pct(top1)} ({kept[0][0][:6]}…{kept[0][0][-4:]})"))
+    ev.append((f"Top {min(10, len(kept))} holders (excl. LP/burn/locked)", pct(top10)))
+    if n_ex:
+        ev.append(("Excluded from ranking", f"{n_ex} pool/burn/locked address(es)"))
+    ev.append(("Holder count", f"{count:,}" if count else "unknown"))
+    for i, r in enumerate(kept[:3], 1):
+        ev.append((f"#{i} wallet", f"{pct(r[1], 2)}  {r[0]}"))
+
+    risk = max(_top1_risk(top1), _top10_risk(top10))
+    if count is not None and count < 100:
+        risk += 30
+        fl.warn(f"Only {count} holders.")
+    elif count is not None and count < 1000:
+        risk += 15
+    if top1 >= 30:
+        fl.warn(f"One wallet holds {top1:.0f}% of supply (excluding pools and burns).")
+    elif top10 >= 70:
+        fl.warn(f"Top 10 wallets hold {top10:.0f}% of supply.")
+    trusted = is_trusted(gp, rc)
+    if trusted:
+        risk *= 0.4
+        fl.info("Recognised token (" + ", ".join(trusted) + "): concentration risk discounted (large wallets are likely exchanges/treasuries).")
+    if len(rows) < 10:
+        ev.append(("Note", f"source lists only top {len(rows)} holders"))
+    if errs:
+        ev.append(("Unavailable sources", ", ".join(e.source for e in errs)))
+    summary = f"Top holder owns {pct(top1)} and the top 10 own {pct(top10)} of supply" + (
+        f" across {count:,} holders." if count else ".")
+    return result(CHECK, "ok", summary, risk, ev, sources, fl.items)
